@@ -1,0 +1,4 @@
+day,period_no,start_time,end_time,subject_code,faculty_email,classroom,department,year,section
+Wednesday,2,10:00,11:00,CS201,anita.rao@college.edu,Room 101,CSE,2,A
+Thursday,2,10:00,11:00,CS203,anita.rao@college.edu,Lab 1,CSE,2,A
+Friday,1,09:00,10:00,CS201,kiran.kumar@college.edu,Room 102,CSE,2,A

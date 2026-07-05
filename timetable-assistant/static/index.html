@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Periodly — Timetable Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div id="login-screen" class="screen login-screen">
+  <div class="login-card">
+    <div class="brand">
+      <span class="brand-mark">⏱</span>
+      <span class="brand-name">Periodly</span>
+    </div>
+    <p class="brand-tag">One portal. Every period, sorted.</p>
+
+    <div class="role-picker" id="role-picker">
+      <button class="role-btn active" data-role="student">Student</button>
+      <button class="role-btn" data-role="faculty">Faculty</button>
+      <button class="role-btn" data-role="admin">Admin</button>
+    </div>
+
+    <form id="login-form">
+      <label>Email
+        <input type="email" id="login-email" placeholder="you@college.edu" required>
+      </label>
+      <label>Password
+        <input type="password" id="login-password" placeholder="••••••••" required>
+      </label>
+      <p class="login-error" id="login-error"></p>
+      <button type="submit" class="primary-btn">Sign in</button>
+    </form>
+
+    <div class="demo-hint">
+      <strong>Demo logins</strong>
+      <span>student: ravi.shankar@college.edu / student123</span>
+      <span>faculty: anita.rao@college.edu / faculty123</span>
+      <span>admin: admin@college.edu / admin123</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="app-screen" class="screen app-screen hidden">
+  <aside class="sidebar">
+    <div class="brand small">
+      <span class="brand-mark">⏱</span>
+      <span class="brand-name">Periodly</span>
+    </div>
+
+    <nav class="nav" id="nav-links">
+      <!-- populated by JS based on role -->
+    </nav>
+
+    <div class="user-card">
+      <div class="avatar" id="user-avatar">?</div>
+      <div>
+        <div class="user-name" id="user-name">—</div>
+        <div class="user-role" id="user-role">—</div>
+      </div>
+    </div>
+    <button class="logout-btn" id="logout-btn">Log out</button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h1 id="view-title">Today</h1>
+      <div class="clock" id="live-clock">--:--:--</div>
+    </header>
+
+    <section id="view-container" class="view-container">
+      <!-- views injected by JS -->
+    </section>
+  </main>
+
+  <!-- ============ AI CHATBOT WIDGET ============ -->
+  <div id="chatbot-launcher" class="chatbot-launcher">💬</div>
+  <div id="chatbot-panel" class="chatbot-panel hidden">
+    <div class="chatbot-header">
+      <span>Timetable Assistant</span>
+      <button id="chatbot-close">✕</button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="msg bot">Hi! Ask me things like "what's my next class" or "free periods today".</div>
+    </div>
+    <form id="chatbot-form" class="chatbot-input-row">
+      <input type="text" id="chatbot-input" placeholder="Ask about your timetable…" autocomplete="off">
+      <button type="submit">➤</button>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
